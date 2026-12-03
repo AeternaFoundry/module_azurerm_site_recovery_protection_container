@@ -49,11 +49,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.site_recovery_protection_containers : (
+        can(regex("^[-\\w._()]+$", v.resource_group_name))
+      )
+    ])
+    error_message = "[from resourcegroups.ValidateName: must match ^[-\\w._()]+$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.site_recovery_protection_containers : (
         length(v.recovery_fabric_name) > 0
       )
     ])
     error_message = "must not be empty"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
