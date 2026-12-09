@@ -5,5 +5,14 @@ resource "azurerm_site_recovery_protection_container" "site_recovery_protection_
   recovery_fabric_name = each.value.recovery_fabric_name
   recovery_vault_name  = each.value.recovery_vault_name
   resource_group_name  = each.value.resource_group_name
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+    }
+  }
 }
 
